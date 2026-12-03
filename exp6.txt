@@ -1,0 +1,104 @@
+Experiment – 6
+                     K-NEAREST NEIGHBORS (KNN) CLASSIFICATION
+Aim
+To apply the K-Nearest Neighbors (KNN) algorithm for classification on the Iris dataset, visualize decision boundaries for
+selected values of k, and study the effect of k on classification accuracy.
+
+Hardware Required
+Laptop or desktop computer with a working processor and at least 4 GB RAM.
+
+Software Required
+Python 3.x with VS Code, Jupyter Notebook or Google Colab.
+
+Requirements
+ITEM                                                            REQUIREMENT
+Software                                                        Python 3.x with VS Code / Jupyter Notebook / Google
+                                                                Colab
+Dataset                                                         Iris dataset from Scikit-learn
+Packages                                                        NumPy, Pandas, Matplotlib, Scikit-learn
+
+Installation Command
+pip install numpy pandas matplotlib scikit-learn
+
+Theory
+K-Nearest Neighbors (KNN) is a simple, non-parametric supervised learning algorithm used for classification and regression.
+In this experiment, KNN is used for classification, where the class of a new data point is predicted from the classes of its k
+nearest points in the training dataset.
+
+KNN is called a lazy learning algorithm because it does not build an explicit model during training. For a test sample, it
+calculates the distance from the training samples, selects the k samples with the smallest distances, and assigns the class that
+occurs most frequently among those neighbors.
+
+The commonly used Euclidean distance between two points x and y is:
+
+                                                    d(x, y) = √[Σ (xᵢ − yᵢ)²]
+
+Feature scaling is important in KNN because the algorithm depends on distance. Standardization brings features to a
+comparable scale so that a feature with a larger numerical range does not dominate the distance calculation.
+
+The value of k is an important hyperparameter. A very small k may produce irregular decision boundaries and become
+sensitive to noise, while a large k generally creates smoother boundaries. Cross-validation is used to compare different k
+values and select a suitable value.
+
+For visualization, two Iris features (sepal length and sepal width) are used to display decision boundaries in a two-
+dimensional feature space. The final model is evaluated using all four numerical features of the Iris dataset.
+
+Procedure
+1.   Open VS Code, Jupyter Notebook or Google Colab and create a new Python file or notebook.
+2.   Import the required libraries and load the Iris dataset.
+3.   Split the dataset into training and testing sets.
+4.   Standardize the selected features because KNN is based on distance calculations.
+5.   Train KNN classifiers for k = 1, 3 and 9, and plot their decision boundaries.
+6.   Evaluate the models using test accuracy, and tune k from 1 to 30 using 5-fold cross-validation.
+
+7.   Train the final KNN model using the selected k and all four Iris features.
+8.   Record the accuracy, confusion matrix and classification report.
+
+Output
+The following plots and evaluation results are obtained by running the program with the stated random seed and train-test
+split.
+
+                                        Figure 1: KNN decision boundary for k = 1.
+
+Figure 2: KNN decision boundary for k = 3.
+
+Figure 3: KNN decision boundary for k = 9.
+
+                                     Figure 4: Cross-validated accuracy versus k (1 to 30).
+
+Best k obtained by 5-fold cross-validation = 16
+
+Best cross-validation accuracy = 0.982
+
+Final test accuracy using all four features = 0.974
+
+Confusion Matrix:
+
+[[12 0 0]
+ [ 0 13 0]
+ [ 0 1 12]]
+
+Classification Report:
+
+          precision recall f1-score support
+
+      setosa 1.000 1.000 1.000             12
+    versicolor 0.929 1.000 0.963            13
+    virginica 1.000 0.923 0.960             13
+
+  accuracy                0.974  38
+ macro avg       0.976 0.974 0.974            38
+weighted avg      0.976 0.974 0.974            38
+
+Precautions
+•     Use the correct dataset and import all required libraries.
+•     Standardize features before applying KNN.
+•     Fit the scaler only on training data to avoid data leakage.
+•     Choose k using cross-validation and keep the train-test split reproducible.
+•     Label all graphs and axes clearly.
+
+Conclusion
+In this experiment, the K-Nearest Neighbors algorithm was applied to the Iris dataset. Decision boundaries were visualized
+for k = 1, 3 and 9, and the effect of k on accuracy was studied using 5-fold cross-validation. Feature scaling was used because
+KNN is distance-based. The best value selected by cross-validation was k = 16, and the final model achieved a test accuracy
+of 0.974 using all four Iris features.

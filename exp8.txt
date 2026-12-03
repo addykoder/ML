@@ -1,0 +1,145 @@
+EXPERIMENT – 8
+LINEAR REGRESSION
+Aim
+To implement Linear Regression for predicting continuous target values, visualize the regression
+predictions and residual error distribution, and evaluate model performance using Mean Absolute
+Error (MAE), Mean Squared Error (MSE), Root Mean Squared Error (RMSE), and R2 Score.
+
+Hardware Required
+Computer or laptop with a minimum of 4 GB RAM and storage space for the dataset.
+
+Software Required
+Python 3.x with Google Colab, Jupyter Notebook, or Visual Studio Code.
+
+Requirements
+ Library                           Purpose
+ NumPy                             Numerical operations and Root Mean Squared Error (RMSE) calculation
+ Pandas                            Dataset loading, data cleaning, and feature selection
+ Matplotlib                        Plotting figures, labels, axes, and reference lines
+ Seaborn                           Generating scatter plots and residual distribution histograms
+ Scikit-learn                      Train-test splitting, Linear Regression model building, and metric
+                                   evaluation
+
+Installation Command
+ pip install numpy pandas matplotlib seaborn scikit-learn
+
+Theory
+Linear Regression is a fundamental supervised machine learning algorithm used to model the linear
+relationship between one or more independent input features (X) and a continuous dependent target
+variable (y). For multiple input variables, the relationship is represented as:
+
+  y = β0 + β1x1 + β2x2 + … + βnxn + ε
+
+Here, y is the dependent target variable, x1, x2, …, xn are the independent variables, β0 is the
+intercept, β1, β2, …, βn are the feature coefficients (weights), and ε denotes the error term. During
+training, the algorithm estimates the intercept and coefficients by minimizing the sum of squared
+differences between actual values (yi) and predicted values (ŷi).
+
+In this experiment, Linear Regression is applied to the Weather History dataset to predict
+Temperature (°C) using meteorological predictors: Humidity, Wind Speed (km/h), Visibility (km), and
+Pressure (millibars).
+Evaluation Metrics
+  MAE (Mean Absolute Error): The average of absolute prediction errors, (1 / n) ∑ |yi − ŷi|,
+  providing a direct measure of average error magnitude in the target unit.
+  MSE (Mean Squared Error): The average of squared prediction errors, (1 / n) ∑ (yi − ŷi)2, which
+  penalizes larger deviations more heavily.
+  RMSE (Root Mean Squared Error): The square root of MSE (√MSE), expressing prediction error
+  in the same unit (°C) as the target variable.
+  R2 Score (Coefficient of Determination): Indicates the proportion of variance in the dependent
+  variable explained by the model; values closer to 1 represent a better fit.
+
+Procedure
+ 1. Open Google Colab, Jupyter Notebook, or Visual Studio Code and create a new Python notebook
+    or script.
+ 2. Import the required Python libraries (numpy, pandas, matplotlib, seaborn, and scikit-learn).
+ 3. Load the Weather History dataset, inspect its structure and summary statistics, and remove
+    missing values using dropna().
+ 4. Select the input features (Humidity, Wind Speed (km/h), Visibility (km), Pressure
+    (millibars)) as X and Temperature (C) as y.
+ 5. Split the dataset into training and testing sets using a 75:25 ratio with random_state = 42.
+ 6. Create and train a LinearRegression model on the training set and generate predictions on the
+    test set.
+ 7. Evaluate model performance using MAE, MSE, RMSE, and R2 Score, and display the learned
+    feature coefficients.
+ 8. Plot the Actual vs. Predicted Temperature scatter plot and the Residual Distribution histogram to
+    analyze model fit and error spread.
+
+Code
+ # Experiment 8: Linear Regression on Weather History Dataset
+ # Train LinearRegression, evaluate metrics (MAE, MSE, RMSE, R2),
+ # and plot actual vs. predicted values and residual distribution.
+
+ import numpy as np
+ import pandas as pd
+ import matplotlib.pyplot as plt
+ import seaborn as sns
+ from sklearn.model_selection import train_test_split
+ from sklearn.linear_model import LinearRegression
+ from sklearn.metrics import mean_absolute_error, mean_squared_error, r2_score
+
+ # Load dataset and inspect structure
+ data = pd.read_csv("weatherHistory.csv")
+ print(data.head())
+ print(data.info())
+ print(data.describe())
+
+ # Drop missing rows and define features (X) and target (y)
+ data = data.dropna()
+ feature_cols = [
+     "Humidity",
+     "Wind Speed (km/h)",
+     "Visibility (km)",
+     "Pressure (millibars)"
+ ]
+ X = data[feature_cols]
+ y = data["Temperature (C)"]
+
+ # Split into training (75%) and testing (25%) sets
+ X_train, X_test, y_train, y_test = train_test_split(
+     X, y, test_size=0.25, random_state=42
+ )
+
+ # Train Linear Regression model and generate predictions
+ model = LinearRegression()
+ model.fit(X_train, y_train)
+ y_pred = model.predict(X_test)
+
+ # Compute evaluation metrics
+ mae = mean_absolute_error(y_test, y_pred)
+ mse = mean_squared_error(y_test, y_pred)
+ rmse = np.sqrt(mse)
+ r2 = r2_score(y_test, y_pred)
+
+ print("Mean Absolute Error:", round(mae, 4))
+ print("Mean Squared Error:", round(mse, 4))
+ print("Root Mean Squared Error:", round(rmse, 4))
+ print("R² Score:", round(r2, 4))
+
+ coefficients = pd.DataFrame(model.coef_, index=X.columns, columns=["Coefficient"])
+ print(coefficients)
+
+Output
+The Weather History dataset contains 96,453 total records across 12 columns (with 95,936 complete
+rows retained after dropping missing entries). After training the Linear Regression model on the 75%
+training split and evaluating on the 25% test split, the program prints MAE, MSE, RMSE, R2 Score,
+and feature coefficients, followed by the plots below.
+Figure 1: Actual vs. Predicted Temperature (°C)
+
+Figure 2: Residual Distribution (Prediction Error in °C)
+
+Precautions
+   Remove or impute missing values before training, as LinearRegression cannot process NaN
+   entries.
+   Exclude the target column (Temperature (C)) and directly derived leakage variables (Apparent
+   Temperature (C)) from the feature set.
+   Use a relative dataset path rather than a machine-specific local path so the program runs
+   smoothly across environments.
+   Keep random_state fixed during train-test splitting to ensure reproducible metrics and plots.
+   Label all axes, legends, and titles clearly when plotting regression fits and residual distributions.
+
+Conclusion
+In this experiment, Linear Regression was implemented to predict temperature from meteorological
+features. The model was trained and evaluated using MAE, MSE, RMSE, and R2 Score, and its
+behavior was analyzed through the Actual vs. Predicted scatter plot and Residual Distribution plot.
+The visualizations illustrate how closely predictions follow the ideal linear trend and show that
+prediction errors remain centered around zero.

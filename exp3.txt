@@ -1,0 +1,74 @@
+EXPERIMENT 03
+
+ Descriptive Statistics and Distributions
+ 1. AIM
+ To compute and understand descriptive statistics such as mean, median, mode, variance, standard deviation,
+ skewness and kurtosis, and to visualize common probability distributions such as normal, uniform and
+ exponential distributions.
+
+ 2. TOOLS & LIBRARIES
+ • Hardware: Computer/Laptop capable of running Python and plotting libraries.
+
+ • Software: Python 3.x; Jupyter Notebook/Google Colab; NumPy; Pandas; Matplotlib; Seaborn; SciPy (for
+ statistical functions).
+
+ 3. THEORY
+ Descriptive statistics summarize the important characteristics of a dataset without examining every
+ observation individually. Measures of central tendency describe the center of the data, while measures of
+ dispersion describe how spread out the observations are.
+
+ Central Tendency
+ Mean is the arithmetic average of observations. Median is the middle value after sorting the observations.
+ Mode is the value that occurs most frequently.
+
+ Mean = (Σ xᵢ) / n
+
+ Dispersion
+ Variance measures the average squared deviation from the mean. Standard deviation is the square root of
+ variance and is expressed in the same units as the original data.
+
+ Variance = (1/n) Σ (xᵢ − x̄)² ; Standard Deviation = √Variance
+
+ Shape of a Distribution
+ Skewness measures asymmetry. Positive skewness indicates a longer right tail, while negative skewness
+ indicates a longer left tail. Kurtosis describes the tail/heaviness and peakedness characteristics of a
+ distribution.
+
+ Skewness = E[(X − μ)³] / σ³ ; Kurtosis = E[(X − μ)⁴] / σ⁴
+
+ Probability Distributions
+ A normal distribution is symmetric and bell-shaped. A uniform distribution gives equal density over a specified
+ interval. An exponential distribution is commonly used to model waiting-time type quantities and is
+ right-skewed.
+
+ Formula reference
+ Mean = Σxᵢ / n; sample variance s² = Σ(xᵢ − x̄)² / (n − 1); standard deviation s = √s². Skewness measures
+ asymmetry, while Fisher’s excess kurtosis compares tail weight with a normal distribution (normal baseline =
+ 0).
+
+ 5. EXECUTION OUTPUT — TERMINAL / CONSOLE
+ ============================================================
+ EXPERIMENT 3: DESCRIPTIVE STATISTICS
+ ============================================================
+ Mean: 5.8433
+ Median: 5.8000
+ Mode: [5.0]
+ Sample variance: 0.6857
+ Sample standard deviation: 0.8281
+ Skewness: 0.3149
+ Fisher excess kurtosis: -0.5521
+
+ 6. OUTPUT FIGURES
+
+                         Figure 3.1 — Simulated normal, uniform and exponential distributions.
+
+ 7. OBSERVATIONS & TECHNICAL INFERENCES
+ The descriptive statistics provide numerical summaries of the selected feature, while the distribution plots
+ make the overall shape easier to interpret. The three theoretical distributions show different shapes: normal
+ is approximately symmetric, uniform is comparatively flat over its interval, and exponential is strongly
+ right-skewed.
+
+ 8. CONCLUSION
+ Descriptive statistics and probability distributions were studied and visualized. Mean, median, mode,
+ variance, standard deviation, skewness and kurtosis provide complementary information about the center,
+ spread and shape of data, while distribution plots help in understanding how observations are distributed.

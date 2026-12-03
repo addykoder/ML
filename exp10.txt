@@ -1,0 +1,75 @@
+EXPERIMENT 10
+                               PRINCIPAL COMPONENT ANALYSIS (PCA)
+
+Aim
+To implement Principal Component Analysis (PCA) on the Iris dataset, compute eigenvalues and eigenvectors from the
+covariance matrix, reduce dimensionality to two principal components, and visualize the data before and after PCA.
+
+Apparatus / Software and Libraries Used
+Google Colab / Jupyter Notebook / VS Code / Anaconda with Python.
+    Library                                                     Purpose
+    Pandas                                                      Dataset loading and handling
+    NumPy                                                       Matrix operations and eigen-decomposition
+    Matplotlib                                                  Visualization
+    Scikit-learn                                                Iris dataset and feature standardization
+
+Theory
+Principal Component Analysis (PCA) is an unsupervised dimensionality reduction technique. It transforms a dataset
+with many features into a smaller set of new variables called principal components, while retaining as much of the
+original variation (variance) as possible.
+PCA first standardizes the features so that variables with larger numerical scales do not dominate the result. It then
+calculates the covariance matrix and finds its eigenvalues and eigenvectors. Eigenvectors give the directions of the
+principal components, while eigenvalues indicate the amount of variance along those directions. The eigenvalues are
+arranged in descending order, and the eigenvectors corresponding to the two largest eigenvalues are selected.
+The standardized data is projected onto these two eigenvectors. This converts the original four-feature Iris data into two
+dimensions, making it easier to visualize the observations and compare the species.
+
+Steps in PCA
+1.     Standardize the dataset using StandardScaler.
+2.     Compute the covariance matrix of the standardized data.
+3.     Calculate eigenvalues and eigenvectors of the covariance matrix.
+4.     Sort eigenvalues in descending order and select the corresponding top eigenvectors.
+5.     Transform the original standardized data onto the new principal component axes.
+
+Advantages of PCA
+•      Reduces dimensionality while preserving as much variance as possible.
+•      Helps remove redundancy caused by correlated features.
+•      Can make visualization and further analysis easier.
+
+Disadvantages of PCA
+•      Principal components may not be easy to interpret.
+•      PCA is sensitive to feature scaling.
+
+•   Some information may be lost when dimensions are reduced.
+
+Procedure
+6. Load the Iris dataset and separate the four numerical features from the species labels.
+7. Standardize the features using StandardScaler.
+8. Compute the covariance matrix of the standardized features.
+9. Use eigen-decomposition to calculate eigenvalues and eigenvectors.
+10. Sort the eigenvalues in descending order and arrange the eigenvectors accordingly.
+11. Select the two eigenvectors corresponding to the largest eigenvalues.
+12. Project the standardized data onto these two eigenvectors.
+13. Plot the original data and the PCA-transformed data and compare the visual separation.
+
+Output
+Dataset shape: 150 rows and 4 numerical features. The program calculates the covariance matrix, eigenvalues,
+transformed two-component data and the percentage of variance explained.
+Eigenvalues (descending order): 2.9381, 0.9202, 0.1477, 0.0209
+Variance explained by the first two principal components: 95.81%.
+Output 1 — Original Iris data and Iris data after PCA:
+
+Output 2 — Percentage of variance explained by each principal component:
+
+Precautions
+•   Standardize the numerical features before applying PCA.
+•   Do not include the species label in the covariance matrix.
+•   Sort eigenvalues in descending order and reorder eigenvectors in the same way.
+•   Select eigenvectors as columns of the eigenvector matrix.
+•   Use the same standardized data for covariance calculation and PCA transformation.
+
+Conclusion
+In this experiment, PCA was applied to the Iris dataset to reduce the four-dimensional feature data to two principal
+components. Eigenvalues and eigenvectors were calculated from the covariance matrix, and the transformed data was
+visualized. The plots demonstrate how PCA provides a two-dimensional view of the dataset while retaining most of its
+variance.

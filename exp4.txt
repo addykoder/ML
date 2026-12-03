@@ -1,0 +1,66 @@
+EXPERIMENT 04
+
+ Correlation and Covariance Analysis
+ 1. AIM
+ To compute the correlation and covariance matrices, interpret the relationships between numerical variables,
+ and visualize them using heatmaps and pair plots.
+
+ 2. TOOLS & LIBRARIES
+ • Hardware: Computer/Laptop with sufficient RAM for numerical analysis and plotting.
+
+ • Software: Python 3.x; Jupyter Notebook/VS Code; Pandas; NumPy; Seaborn; Matplotlib; Scikit-Learn.
+
+ 3. THEORY
+ Covariance measures how two variables change together. Positive covariance indicates that the variables
+ tend to increase together, while negative covariance indicates that when one increases, the other tends to
+ decrease. Covariance is scale-dependent, so its magnitude depends on the units of the variables.
+
+ Correlation measures the strength and direction of a linear relationship between two variables. Pearson
+ correlation ranges from −1 to +1. A value near +1 indicates a strong positive linear relationship, a value near
+ −1 indicates a strong negative linear relationship, and a value near 0 indicates little or no linear relationship.
+
+ rₓᵧ = Cov(X,Y) / (σₓ σᵧ)
+
+ A heatmap is a color-coded representation of a matrix. It makes strong and weak relationships easier to
+ identify visually. A pair plot displays pairwise relationships and distributions for selected numerical features.
+
+ Formula reference
+ Pearson correlation: rₓᵧ = Cov(X,Y) / (σₓσᵧ). Correlation is normalized to [−1, +1], while covariance depends
+ on feature units. The covariance matrix in the code uses division by n (population-form covariance), as in the
+ supplied lab formulation.
+
+ 5. EXECUTION OUTPUT — TERMINAL / CONSOLE
+ ============================================================
+ EXPERIMENT 4: CORRELATION AND COVARIANCE
+ ============================================================
+ Covariance matrix:
+                    sepal length (cm) ... petal width (cm)
+ sepal length (cm)              0.681 ...              0.513
+ sepal width (cm)              -0.042 ...             -0.121
+ petal length (cm)              1.266 ...              1.287
+ petal width (cm)               0.513 ...              0.577
+
+ [4 rows x 4 columns]
+
+ Pearson correlation matrix:
+                    sepal length (cm)     ...   petal width (cm)
+ sepal length (cm)              1.000     ...              0.818
+ sepal width (cm)              -0.118     ...             -0.366
+ petal length (cm)              0.872     ...              0.963
+ petal width (cm)               0.818     ...              1.000
+
+ [4 rows x 4 columns]
+
+ 6. OUTPUT FIGURES
+
+                                Figure 4.1 — Pearson correlation matrix heatmap.
+
+                                   Figure 4.2 — Covariance matrix heatmap.
+
+                                 Figure 4.3 — Pairplot of Iris numerical features.
+
+ 7. OBSERVATIONS & TECHNICAL INFERENCES
+ Interpretation
+
+ 8. CONCLUSION
+ Conclusion

@@ -1,0 +1,83 @@
+EXPERIMENT – 7
+                             DECISION TREE CLASSIFICATION
+
+Aim
+To implement the Decision Tree Classifier for multiclass classification on the Iris dataset, visualize the decision tree
+structure, and evaluate the model using accuracy, confusion matrix and classification report.
+
+Hardware Required
+Computer/Laptop with minimum 4 GB RAM and a working internet connection for initial package installation.
+
+Software Required
+Python 3.x, Jupyter Notebook / Google Colab / Visual Studio Code.
+
+Requirements
+ Library                                                       Purpose
+ NumPy                                                         Numerical operations
+ Pandas                                                        Dataset handling and preprocessing
+ Matplotlib                                                    Visualization of the decision tree and confusion matrix
+ Scikit-learn                                                  Dataset loading, label encoding, model training and
+                                                               evaluation
+
+Installation Command
+pip install numpy pandas matplotlib scikit-learn
+
+Theory
+A Decision Tree is a supervised machine learning algorithm used for both classification and regression tasks. It works
+by recursively splitting a dataset into smaller subsets based on the most useful features. The model forms a tree-like
+structure in which each internal node represents a test on a feature, each branch represents an outcome of that test, and
+each leaf node represents the final predicted class.
+The algorithm selects a feature that gives the best separation between classes. In this experiment, the criterion is set to
+entropy. Entropy measures the impurity or randomness in a dataset. Information Gain measures the reduction in
+entropy after splitting the data using a feature.
+Entropy: H(S) = −Σ pᵢ log₂(pᵢ)
+Information Gain: IG(S, A) = H(S) − Σ (|Sᵥ| / |S|) H(Sᵥ)
+Another impurity measure is the Gini Index. A deep decision tree may overfit the training data, meaning it performs
+well on training data but poorly on unseen data. Limiting tree depth or pruning can help control overfitting.
+
+Procedure
+1. Open Google Colab, Jupyter Notebook or Visual Studio Code.
+
+2.   Import the required Python libraries and load the Iris dataset.
+3.   Separate the four input features from the species labels.
+4.   Encode the class labels into numerical values using LabelEncoder.
+5.   Split the dataset into training and testing sets using a 70:30 ratio and random_state = 42.
+6.   Train a Decision Tree Classifier using criterion = 'entropy'.
+7.   Predict the class labels for the test dataset and calculate accuracy.
+8.   Display the confusion matrix and classification report.
+9.   Visualize the trained decision tree and the confusion matrix.
+
+Output
+Model Accuracy: 0.978 (97.78%)
+Confusion Matrix:
+ Actual / Predicted             Setosa                         Versicolor                     Virginica
+ setosa                         19                             0                              0
+ versicolor                     0                              13                             0
+ virginica                      0                              1                              12
+Classification Report:
+          precision   recall f1-score support
+
+   setosa 1.000 1.000 1.000                19
+ versicolor 0.929 1.000 0.963               13
+ virginica 1.000 0.923 0.960                13
+
+  accuracy                0.978  45
+ macro avg       0.976 0.974 0.974            45
+weighted avg      0.979 0.978 0.978            45
+
+                                          Figure 1: Decision Tree for Iris Dataset
+
+                                               Figure 2: Confusion Matrix
+
+Precautions
+•   Ensure that the correct dataset and target labels are selected.
+•   Encode class labels before model training.
+•   Use the same feature columns for training and testing.
+
+•   Keep the random_state fixed to reproduce the same train-test split.
+•   Interpret the confusion matrix using the correct class order.
+
+Conclusion
+In this experiment, a Decision Tree Classifier was implemented on the Iris dataset using the entropy criterion. The tree
+structure and confusion matrix were visualized, and the model achieved an accuracy of 97.78% on the test dataset. The
+classification report was used to examine the performance for each Iris species.

@@ -1,0 +1,82 @@
+EXPERIMENT – 9
+                                    LOGISTIC REGRESSION
+Aim
+To implement Logistic Regression for classification using the Iris dataset and evaluate the model using
+accuracy, confusion matrix and classification report. The experiment also predicts the species of a new flower
+and visualizes feature relationships.
+
+Hardware Required
+Computer or laptop with a minimum of 4 GB RAM.
+
+Software Required
+Python 3.x, Jupyter Notebook or any Python IDE.
+
+Requirements
+ Library                                                   Purpose
+ NumPy                                                     Numerical operations
+ Pandas                                                    Data handling
+ Matplotlib                                                Data visualization
+ Seaborn                                                   Statistical plots
+ Scikit-learn                                              Dataset, model training and evaluation
+
+Installation Command
+pip install numpy pandas matplotlib seaborn scikit-learn
+
+Theory
+Logistic Regression is a supervised machine learning algorithm mainly used for classification. It estimates the
+probability that an input belongs to a particular class. Unlike Linear Regression, which predicts continuous
+numerical values, Logistic Regression predicts class probabilities.
+The algorithm uses the logistic (sigmoid) function to convert a linear combination of input features into a value
+between 0 and 1. For multi-class classification, the model can estimate probabilities for several classes and
+select the class with the highest probability.
+A confusion matrix compares actual and predicted class labels. Accuracy measures the proportion of correct
+predictions. Precision, recall and F1-score provide additional information about classification performance.
+
+Procedure
+1.   Import the required Python libraries.
+2.   Load the Iris dataset and prepare the four numerical flower features and species labels.
+3.   Divide the dataset into training and testing sets using a 75:25 ratio.
+4.   Create and train a Logistic Regression model with max_iter=200.
+5.   Predict the species labels for the test data.
+6.   Evaluate the model using accuracy, classification report and confusion matrix.
+7.   Predict the species of a new flower with measurements [5.1, 3.5, 1.4, 0.2].
+8.   Visualize the relationships among the Iris features using a pair plot.
+
+Code
+The complete runnable Python script is provided separately as Experiment_9_Logistic_Regression_Code.py. It
+uses the built-in Iris dataset from scikit-learn, so no local CSV path is required.
+
+Output
+Test Accuracy: 94.74%
+Confusion Matrix (rows = actual classes, columns = predicted classes):
+ Actual / Predicted           setosa                        versicolor                virginica
+ setosa                       12                            0                         0
+ versicolor                   0                             12                        1
+ virginica                    0                             1                         12
+Classification report:
+          precision   recall f1-score support
+
+   setosa      1.00 1.00  1.00           12
+ versicolor     0.92 0.92  0.92           13
+ virginica      0.92 0.92  0.92           13
+
+  accuracy                   0.95      38
+ macro avg       0.95     0.95    0.95    38
+weighted avg      0.95     0.95    0.95    38
+
+Predicted species for the new flower [5.1, 3.5, 1.4, 0.2]: setosa
+
+                              Figure 1: Confusion Matrix - Iris Logistic Regression
+
+                                      Figure 2: Pair Plot of Iris Dataset Features
+
+Precautions
+•   Use the correct feature columns and corresponding target labels.
+•   Split the data before training and evaluate the model on the test set.
+•   Ensure the model has converged; increase max_iter if a convergence warning appears.
+•   Use the same feature order when predicting a new flower.
+
+Conclusion
+In this experiment, Logistic Regression was applied to the Iris dataset for multi-class classification. The model
+achieved 94.74% test accuracy. Its performance was evaluated using a confusion matrix and classification
+report, and a new flower was classified as setosa.

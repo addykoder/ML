@@ -1,0 +1,65 @@
+EXPERIMENT 02
+
+ Data Visualization Techniques
+ 1. AIM
+ To visualize data using Python visualization libraries and understand patterns, distributions, relationships and
+ comparisons through different plots.
+
+ 2. TOOLS & LIBRARIES
+ • Hardware: Computer/Laptop with sufficient RAM for running Python/Jupyter Notebook.
+
+ • Software: Python 3.x; Jupyter Notebook/Google Colab; Pandas; Matplotlib; Seaborn.
+
+ 3. THEORY
+ Data visualization converts numerical or categorical data into graphical form so that trends, distributions,
+ comparisons and relationships can be understood quickly. The lab list specifically includes histograms,
+ boxplots, pairplots, bar charts, heatmaps and violin plots.
+
+ A histogram shows the frequency distribution of a numerical variable. A boxplot summarizes the distribution
+ using quartiles, median and possible outliers. A bar chart compares values across categories. A scatter plot
+ shows the relationship between two numerical variables. A heatmap represents matrix values using color, and
+ is useful for correlation analysis. A violin plot combines distribution information with a compact visual
+ representation of density. A pairplot displays pairwise relationships among selected numerical features.
+
+ 5. EXECUTION OUTPUT — TERMINAL / CONSOLE
+ Species distribution:
+ species
+ setosa        50
+ versicolor    50
+ virginica     50
+ Name: count, dtype: int64
+
+ Correlation matrix:
+                     sepal length (cm)    ...   petal width (cm)
+ sepal length (cm)                1.00    ...               0.82
+ sepal width (cm)                -0.12    ...              -0.37
+ petal length (cm)                0.87    ...               0.96
+ petal width (cm)                 0.82    ...               1.00
+
+ [4 rows x 4 columns]
+
+ 6. OUTPUT FIGURES
+
+                                Figure 2.1 — Histograms of the four Iris features.
+
+                                   Figure 2.2 — Boxplots grouped by species.
+
+                             Figure 2.3 — Pairwise relationships among numerical features.
+
+                                        Figure 2.4 — Sample count by species.
+
+                                   Figure 2.5 — Feature correlation heatmap.
+
+                                  Figure 2.6 — Violin plots grouped by species.
+
+ 7. OBSERVATIONS & TECHNICAL INFERENCES
+ The supplied example shows that different plots reveal different aspects of the same dataset. For the sample
+ student data, the bar chart compares marks between students, the histogram shows the distribution of
+ marks, the scatter plot shows the relationship between study hours and marks, and the heatmap summarizes
+ pairwise correlations. The lab material also requires pairplots and violin plots.
+
+ 8. CONCLUSION
+ Different visualization techniques were successfully applied using Matplotlib and Seaborn. The experiment
+ demonstrates that plot selection depends on the type of information being analyzed: bars for category
+ comparison, histograms/violins/boxplots for distributions, scatter/pair plots for relationships, and heatmaps
+ for matrix-based relationships.

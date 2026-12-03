@@ -1,0 +1,100 @@
+EXPERIMENT 05
+
+ Data Cleaning and Preprocessing
+ 1. AIM
+ To clean and preprocess a dataset by removing duplicates and outliers using Z-score and IQR methods, and to
+ perform feature scaling using StandardScaler and MinMaxScaler.
+
+ 2. TOOLS & LIBRARIES
+ • Hardware: Computer/Laptop with sufficient RAM for data preprocessing.
+
+ • Software: Python 3.x; Jupyter Notebook/VS Code; Pandas; NumPy; SciPy/Scikit-Learn preprocessing utilities.
+
+ • Dataset: Iris dataset with numerical features such as sepal length, sepal width, petal length and petal width.
+
+ 3. THEORY
+ Data cleaning improves the quality and reliability of a dataset before analysis or machine learning. Duplicate
+ observations can bias statistics and model training. Outliers are observations that are substantially different
+ from the rest of the data and may affect analysis or model performance.
+
+ 1. Duplicate Removal
+ Duplicate records represent repeated observations. Pandas drop_duplicates() can be used to retain unique
+ observations.
+
+ 2. Outlier Detection
+ Z-score measures how far a value is from the mean in units of standard deviation. A common rule is to flag
+ observations with |z| > 3 as potential outliers.
+
+ z = (x − μ) / σ
+
+ The IQR method uses the first quartile Q1 and third quartile Q3. IQR = Q3 − Q1. Values below Q1 − 1.5×IQR
+ or above Q3 + 1.5×IQR are commonly treated as outliers.
+
+ IQR = Q3 − Q1; Lower = Q1 − 1.5(IQR); Upper = Q3 + 1.5(IQR)
+
+ 3. Feature Scaling
+ StandardScaler standardizes features to approximately zero mean and unit variance. MinMaxScaler
+ transforms values to a specified range, commonly [0, 1]. Scaling is important for algorithms that are sensitive
+ to feature magnitude or distance.
+
+ Standardization: z = (x − μ) / σ
+
+ Min-Max: x' = (x − x_min) / (x_max − x_min)
+
+ Formula reference
+ Z-score: z = (x − μ) / σ. IQR = Q₃ − Q₁; lower bound = Q₁ − 1.5 × IQR; upper bound = Q₃ + 1.5 × IQR.
+ StandardScaler centers and scales features; MinMaxScaler maps each feature to [0, 1].
+
+ 5. EXECUTION OUTPUT — TERMINAL / CONSOLE
+ ============================================================
+ EXPERIMENT 5: DATA CLEANING AND PREPROCESSING
+ ============================================================
+ Original shape: (150, 4)
+ After removing duplicates: (149, 4)
+
+ Z-score outliers by feature:
+ sepal length (cm)    0
+ sepal width (cm)     1
+ petal length (cm)    0
+ petal width (cm)     0
+ dtype: int64
+ After removing Z-score outliers: (148, 4)
+ After removing IQR outliers: (145, 4)
+
+ Cleaned data preview:
+    sepal length (cm) sepal width (cm)   petal length (cm)   petal width (cm)
+ 0                5.1              3.5                 1.4                0.2
+ 1                4.9              3.0                 1.4                0.2
+ 2                4.7              3.2                 1.3                0.2
+ 3                4.6              3.1                 1.5                0.2
+ 4                5.0              3.6                 1.4                0.2
+
+ Standard-scaled preview:
+    sepal length (cm) sepal width (cm)   petal length (cm)   petal width (cm)
+ 0             -0.908            1.152              -1.367             -1.341
+ 1             -1.148           -0.108              -1.367             -1.341
+ 2             -1.387            0.396              -1.424             -1.341
+ 3             -1.507            0.144              -1.310             -1.341
+ 4             -1.028            1.404              -1.367             -1.341
+
+ Min-max-scaled preview:
+    sepal length (cm) sepal width (cm)   petal length (cm)   petal width (cm)
+ 0              0.222            0.722               0.068              0.042
+ 1              0.167            0.444               0.068              0.042
+ 2              0.111            0.556               0.051              0.042
+ 3              0.083            0.500               0.085              0.042
+ 4              0.194            0.778               0.068              0.042
+
+ 6. OUTPUT FIGURES
+
+                                 Figure 5.1 — Feature ranges before and after StandardScaler.
+
+ 7. OBSERVATIONS & TECHNICAL INFERENCES
+ The pipeline removes duplicate rows, identifies potential outliers independently with Z-score and IQR rules,
+ and scales the retained numerical features. Outlier counts depend on the dataset and the chosen rule.
+
+ 8. CONCLUSION
+ Data cleaning and preprocessing operations were successfully performed. Duplicate records and potential
+ outliers were identified/removed using standard statistical methods, and numerical features were scaled
+ using StandardScaler and MinMaxScaler. These preprocessing steps help produce cleaner and more
+ comparable input features for subsequent data analysis and machine-learning models.
